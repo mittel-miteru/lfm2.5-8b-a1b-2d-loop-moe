@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.pt
+*.safetensors
+artifacts/chunks/
+.DS_Store
+*.log

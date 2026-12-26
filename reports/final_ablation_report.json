@@ -1,0 +1,1376 @@
+{
+  "stage0": {
+    "hardware": {
+      "gpu_name": "Tesla T4",
+      "gpu_vram_gb": 14.56,
+      "sm_capability": "7.5",
+      "cpu_ram_gb": 12.67
+    },
+    "quantization_guardrail": {
+      "allocated_vram_gb": 4.903,
+      "reserved_vram_gb": 4.943,
+      "trainable_params": 77396352,
+      "frozen_elements": 4334368768,
+      "dtype_breakdown": {
+        "torch.float16": 263796736,
+        "nf4_uint8_packed": 4070572032,
+        "torch.float32": 77396352
+      },
+      "load_sec": 128.0,
+      "expert_fp_slip_count": 0
+    },
+    "sanity_1pass_output": " Paris\n\nQuestion: What is the largest planet in our solar",
+    "benchmarks": [
+      {
+        "name": "A_all_tokens_K2_T2_seq512",
+        "seq_len": 491,
+        "t_vec": 2,
+        "active_k": 2,
+        "loop_only_lat": false,
+        "step_sec": 7.89,
+        "peak_vram_gb": 6.46,
+        "ce_loss": 5.9125,
+        "div_loss": 0.9706,
+        "overlap_k0_k1": 0.72,
+        "mean_gate": 0.0474,
+        "layer2_unique_hits": 23,
+        "vec_norms": [
+          0.862,
+          0.863
+        ],
+        "vec_grad_norms": [
+          2.68924,
+          2.18283
+        ],
+        "vec_adj_cos": [
+          0.4332
+        ],
+        "gqa_grad_norm_sum": 246.7462,
+        "ctrl_grad_norm_sum": 16.0782,
+        "special_emb_grad_norm": 15.4751
+      },
+      {
+        "name": "B_lat_only_K2_T2_seq512",
+        "seq_len": 491,
+        "t_vec": 2,
+        "active_k": 2,
+        "loop_only_lat": true,
+        "step_sec": 6.63,
+        "peak_vram_gb": 5.837,
+        "ce_loss": 5.9901,
+        "div_loss": 0.9594,
+        "overlap_k0_k1": 0.7375,
+        "mean_gate": 0.0474,
+        "layer2_unique_hits": 23,
+        "vec_norms": [
+          0.863,
+          0.863
+        ],
+        "vec_grad_norms": [
+          3.05318,
+          2.17427
+        ],
+        "vec_adj_cos": [
+          0.4314
+        ],
+        "gqa_grad_norm_sum": 251.1262,
+        "ctrl_grad_norm_sum": 19.0519,
+        "special_emb_grad_norm": 18.4343
+      },
+      {
+        "name": "C_shortconv_diag_T4_seq256",
+        "seq_len": 244,
+        "t_vec": 4,
+        "active_k": 2,
+        "loop_only_lat": true,
+        "step_sec": 9.9,
+        "peak_vram_gb": 5.784,
+        "ce_loss": 5.2387,
+        "div_loss": 0.9592,
+        "overlap_k0_k1": 0.7153,
+        "mean_gate": 0.0474,
+        "layer2_unique_hits": 24,
+        "vec_norms": [
+          0.863,
+          0.863,
+          0.863,
+          0.863
+        ],
+        "vec_grad_norms": [
+          112.24378,
+          25.01557,
+          7.24,
+          4.36793
+        ],
+        "vec_adj_cos": [
+          0.2529,
+          -0.0104,
+          0.5947
+        ],
+        "gqa_grad_norm_sum": 2881.0573,
+        "ctrl_grad_norm_sum": 535.0928,
+        "special_emb_grad_norm": 521.3943
+      }
+    ],
+    "checkpoint_mb": 175.28
+  },
+  "baseline": {
+    "condition": "1_baseline_1pass",
+    "mode": "baseline",
+    "tasks": {
+      "synth_chain_id": {
+        "n": 40,
+        "acc": 0.125,
+        "avg_T_vec": 0.0,
+        "avg_K": 1.0,
+        "avg_memo_tokens": 0.0,
+        "overlap_k0_k1": null,
+        "avg_latency_ms": 1050.1,
+        "examples": [
+          {
+            "gold": "n16",
+            "pred": "n21",
+            "ok": false,
+            "trace": "Answer: N21\n\n"
+          },
+          {
+            "gold": "n23",
+            "pred": "n08",
+            "ok": false,
+            "trace": "Answer: N08\n\n"
+          }
+        ]
+      },
+      "synth_chain_ood": {
+        "n": 20,
+        "acc": 0.0,
+        "avg_T_vec": 0.0,
+        "avg_K": 1.0,
+        "avg_memo_tokens": 0.0,
+        "overlap_k0_k1": null,
+        "avg_latency_ms": 1056.4,
+        "examples": [
+          {
+            "gold": "n19",
+            "pred": "n10",
+            "ok": false,
+            "trace": "Answer: N10\n\n"
+          },
+          {
+            "gold": "n02",
+            "pred": "n10",
+            "ok": false,
+            "trace": "Answer: N10\n\n"
+          }
+        ]
+      },
+      "synth_var_id": {
+        "n": 40,
+        "acc": 0.0,
+        "avg_T_vec": 0.0,
+        "avg_K": 1.0,
+        "avg_memo_tokens": 0.0,
+        "overlap_k0_k1": null,
+        "avg_latency_ms": 979.5,
+        "examples": [
+          {
+            "gold": "20",
+            "pred": "14",
+            "ok": false,
+            "trace": "Answer: 14\n\n"
+          },
+          {
+            "gold": "7",
+            "pred": "4",
+            "ok": false,
+            "trace": "Answer: 4\n\n"
+          }
+        ]
+      },
+      "synth_var_ood": {
+        "n": 20,
+        "acc": 0.0,
+        "avg_T_vec": 0.0,
+        "avg_K": 1.0,
+        "avg_memo_tokens": 0.0,
+        "overlap_k0_k1": null,
+        "avg_latency_ms": 992.4,
+        "examples": [
+          {
+            "gold": "-12",
+            "pred": "14",
+            "ok": false,
+            "trace": "Answer: 14\n\n"
+          },
+          {
+            "gold": "27",
+            "pred": "14",
+            "ok": false,
+            "trace": "Answer: 14\n\n"
+          }
+        ]
+      },
+      "gsm8k": {
+        "n": 50,
+        "acc": 0.5,
+        "avg_T_vec": 0.0,
+        "avg_K": 1.0,
+        "avg_memo_tokens": 31.24,
+        "overlap_k0_k1": null,
+        "avg_latency_ms": 4334.9,
+        "examples": [
+          {
+            "gold": "20",
+            "pred": "0.0208",
+            "ok": true,
+            "trace": "Step: 75+100=175\nStep: 175-50=125\nStep: 125*3=375\nStep: 375/18000=0.0208\nAnswer: 0.0208\n\n"
+          },
+          {
+            "gold": "250",
+            "pred": "650",
+            "ok": false,
+            "trace": "Step: 100+50=150\nStep: 150+500=650\nAnswer: 650\n\n"
+          }
+        ]
+      },
+      "math500": {
+        "n": 30,
+        "acc": 0.3333,
+        "avg_T_vec": 0.0,
+        "avg_K": 1.0,
+        "avg_memo_tokens": 44.5,
+        "overlap_k0_k1": null,
+        "avg_latency_ms": 5562.3,
+        "examples": [
+          {
+            "gold": "6",
+            "pred": "2",
+            "ok": false,
+            "trace": "Step: 2\nAnswer: 2\n\n"
+          },
+          {
+            "gold": "3",
+            "pred": "6",
+            "ok": false,
+            "trace": "Step: 1+1+1+1+1+1=6\nAnswer: 6\n\n"
+          }
+        ]
+      },
+      "bbh": {
+        "n": 40,
+        "acc": 0.325,
+        "avg_T_vec": 0.0,
+        "avg_K": 1.0,
+        "avg_memo_tokens": 5.25,
+        "overlap_k0_k1": null,
+        "avg_latency_ms": 1726.5,
+        "examples": [
+          {
+            "gold": "true",
+            "pred": "true",
+            "ok": true,
+            "trace": "Answer: True\n\n"
+          },
+          {
+            "gold": "true",
+            "pred": "false",
+            "ok": false,
+            "trace": "Answer: False\n\n"
+          }
+        ]
+      },
+      "hellaswag": {
+        "task": "hellaswag_val",
+        "n": 120,
+        "acc": 0.7583333333333333,
+        "avg_latency_ms": 1797.6,
+        "peak_vram_gb": 5.44
+      }
+    },
+    "peak_vram_gb": 5.443
+  },
+  "stage1a": {
+    "winner_tag": "probe_gqa_lowlr",
+    "train_gqa": true,
+    "train_hist": [
+      {
+        "step": 1,
+        "ce": 0.3829,
+        "div": 0.8018,
+        "ov": 0.5688,
+        "gate": 0.0998,
+        "gnorm": 11.514,
+        "elapsed_s": 27.4,
+        "peak_gb": 5.98
+      },
+      {
+        "step": 10,
+        "ce": 0.2119,
+        "div": 0.7765,
+        "ov": 0.5549,
+        "gate": 0.0998,
+        "gnorm": 10.335,
+        "elapsed_s": 226.6,
+        "peak_gb": 6.51
+      },
+      {
+        "step": 20,
+        "ce": 0.3818,
+        "div": 0.6475,
+        "ov": 0.4269,
+        "gate": 0.0997,
+        "gnorm": 8.668,
+        "elapsed_s": 442.8,
+        "peak_gb": 6.51
+      },
+      {
+        "step": 30,
+        "ce": 0.1873,
+        "div": 0.6101,
+        "ov": 0.4375,
+        "gate": 0.0998,
+        "gnorm": 6.663,
+        "elapsed_s": 641.0,
+        "peak_gb": 6.51
+      },
+      {
+        "step": 40,
+        "ce": 0.351,
+        "div": 0.5649,
+        "ov": 0.363,
+        "gate": 0.0998,
+        "gnorm": 13.094,
+        "elapsed_s": 871.1,
+        "peak_gb": 6.51
+      },
+      {
+        "step": 50,
+        "ce": 0.6077,
+        "div": 0.5319,
+        "ov": 0.3352,
+        "gate": 0.0998,
+        "gnorm": 18.214,
+        "elapsed_s": 1092.2,
+        "peak_gb": 6.51
+      },
+      {
+        "step": 60,
+        "ce": 0.4581,
+        "div": 0.516,
+        "ov": 0.3273,
+        "gate": 0.0998,
+        "gnorm": 21.758,
+        "elapsed_s": 1314.7,
+        "peak_gb": 6.51
+      },
+      {
+        "step": 70,
+        "ce": 0.5471,
+        "div": 0.4815,
+        "ov": 0.3281,
+        "gate": 0.0998,
+        "gnorm": 27.707,
+        "elapsed_s": 1536.6,
+        "peak_gb": 6.51
+      },
+      {
+        "step": 80,
+        "ce": 0.3369,
+        "div": 0.487,
+        "ov": 0.313,
+        "gate": 0.0998,
+        "gnorm": 11.414,
+        "elapsed_s": 1735.3,
+        "peak_gb": 6.51
+      },
+      {
+        "step": 90,
+        "ce": 0.2545,
+        "div": 0.4938,
+        "ov": 0.3288,
+        "gate": 0.0998,
+        "gnorm": 10.055,
+        "elapsed_s": 1971.7,
+        "peak_gb": 6.51
+      },
+      {
+        "step": 100,
+        "ce": 0.2299,
+        "div": 0.4824,
+        "ov": 0.3167,
+        "gate": 0.0998,
+        "gnorm": 9.824,
+        "elapsed_s": 2198.4,
+        "peak_gb": 6.51
+      }
+    ],
+    "eval_normal": {
+      "condition": "stage1a_normal",
+      "mode": "single_lat",
+      "tasks": {
+        "synth_chain_id": {
+          "n": 40,
+          "acc": 0.925,
+          "avg_T_vec": 2.0,
+          "avg_K": 2.0,
+          "avg_memo_tokens": 1.0,
+          "overlap_k0_k1": 0.3615,
+          "avg_latency_ms": 1353.8,
+          "examples": [
+            {
+              "gold": "n16",
+              "pred": "n16",
+              "ok": true,
+              "trace": "\nAnswer: N16"
+            },
+            {
+              "gold": "n23",
+              "pred": "n23",
+              "ok": true,
+              "trace": "\nAnswer: N23"
+            }
+          ]
+        },
+        "synth_chain_ood": {
+          "n": 20,
+          "acc": 1.0,
+          "avg_T_vec": 2.0,
+          "avg_K": 2.0,
+          "avg_memo_tokens": 1.0,
+          "overlap_k0_k1": 0.3531,
+          "avg_latency_ms": 1367.3,
+          "examples": [
+            {
+              "gold": "n19",
+              "pred": "n19",
+              "ok": true,
+              "trace": "\nAnswer: N19"
+            },
+            {
+              "gold": "n02",
+              "pred": "n02",
+              "ok": true,
+              "trace": "\nAnswer: N02"
+            }
+          ]
+        },
+        "synth_var_id": {
+          "n": 40,
+          "acc": 0.125,
+          "avg_T_vec": 2.0,
+          "avg_K": 2.0,
+          "avg_memo_tokens": 1.0,
+          "overlap_k0_k1": 0.2479,
+          "avg_latency_ms": 1270.5,
+          "examples": [
+            {
+              "gold": "20",
+              "pred": "16",
+              "ok": false,
+              "trace": "\nAnswer: 16"
+            },
+            {
+              "gold": "7",
+              "pred": "7",
+              "ok": true,
+              "trace": "\nAnswer: 7"
+            }
+          ]
+        },
+        "synth_var_ood": {
+          "n": 20,
+          "acc": 0.05,
+          "avg_T_vec": 2.0,
+          "avg_K": 2.0,
+          "avg_memo_tokens": 1.0,
+          "overlap_k0_k1": 0.2469,
+          "avg_latency_ms": 1275.5,
+          "examples": [
+            {
+              "gold": "-12",
+              "pred": "1",
+              "ok": false,
+              "trace": "\nAnswer: 1"
+            },
+            {
+              "gold": "27",
+              "pred": "27",
+              "ok": true,
+              "trace": "\nAnswer: 27"
+            }
+          ]
+        },
+        "gsm8k": {
+          "n": 50,
+          "acc": 0.14,
+          "avg_T_vec": 2.0,
+          "avg_K": 2.0,
+          "avg_memo_tokens": 1.0,
+          "overlap_k0_k1": 0.3117,
+          "avg_latency_ms": 1297.6,
+          "examples": [
+            {
+              "gold": "20",
+              "pred": "120",
+              "ok": true,
+              "trace": "\nAnswer: 120"
+            },
+            {
+              "gold": "250",
+              "pred": "350",
+              "ok": false,
+              "trace": "\nAnswer: 350"
+            }
+          ]
+        },
+        "hellaswag": {
+          "task": "hellaswag_val",
+          "n": 120,
+          "acc": 0.6833333333333333,
+          "avg_latency_ms": 1744.1,
+          "peak_vram_gb": 5.44
+        }
+      },
+      "peak_vram_gb": 5.443
+    },
+    "eval_zero_ablation": {
+      "condition": "stage1a_zero",
+      "mode": "single_lat",
+      "tasks": {
+        "synth_chain_id": {
+          "n": 40,
+          "acc": 0.275,
+          "avg_T_vec": 2.0,
+          "avg_K": 2.0,
+          "avg_memo_tokens": 33.52,
+          "overlap_k0_k1": 0.3036,
+          "avg_latency_ms": 4312.3,
+          "examples": [
+            {
+              "gold": "n16",
+              "pred": "n16",
+              "ok": true,
+              "trace": "3\nAnswer: N16"
+            },
+            {
+              "gold": "n23",
+              "pred": "n23",
+              "ok": true,
+              "trace": "5\nAnswer: N23"
+            }
+          ]
+        },
+        "synth_chain_ood": {
+          "n": 20,
+          "acc": 0.1,
+          "avg_T_vec": 2.0,
+          "avg_K": 2.0,
+          "avg_memo_tokens": 37.4,
+          "overlap_k0_k1": 0.3073,
+          "avg_latency_ms": 4647.2,
+          "examples": [
+            {
+              "gold": "n19",
+              "pred": "in mathematics, the integers are commonly represented as a set of numbers (such as 1, 2, and 3) with the operations of addition, subtraction, multiplication, and",
+              "ok": false,
+              "trace": "\n: 2\nTopic: 2\nIn mathematics, the integers are commonly represented as a set of numbers (such as 1, 2, and 3) with the operations of addition, subtraction, mult"
+            },
+            {
+              "gold": "n02",
+              "pred": "n02",
+              "ok": true,
+              "trace": "5\nAnswer: N02"
+            }
+          ]
+        },
+        "synth_var_id": {
+          "n": 40,
+          "acc": 0.125,
+          "avg_T_vec": 2.0,
+          "avg_K": 2.0,
+          "avg_memo_tokens": 2.23,
+          "overlap_k0_k1": 0.3057,
+          "avg_latency_ms": 1382.3,
+          "examples": [
+            {
+              "gold": "20",
+              "pred": "16",
+              "ok": false,
+              "trace": "ar\nAnswer: 16"
+            },
+            {
+              "gold": "7",
+              "pred": "7",
+              "ok": true,
+              "trace": "ery\nAnswer: 7"
+            }
+          ]
+        },
+        "synth_var_ood": {
+          "n": 20,
+          "acc": 0.05,
+          "avg_T_vec": 2.0,
+          "avg_K": 2.0,
+          "avg_memo_tokens": 2.75,
+          "overlap_k0_k1": 0.3375,
+          "avg_latency_ms": 1419.1,
+          "examples": [
+            {
+              "gold": "-12",
+              "pred": "1",
+              "ok": false,
+              "trace": "-v\nAnswer: 1"
+            },
+            {
+              "gold": "27",
+              "pred": "27",
+              "ok": true,
+              "trace": "-variant\nAnswer: 27"
+            }
+          ]
+        },
+        "gsm8k": {
+          "n": 50,
+          "acc": 0.16,
+          "avg_T_vec": 2.0,
+          "avg_K": 2.0,
+          "avg_memo_tokens": 2.3,
+          "overlap_k0_k1": 0.2933,
+          "avg_latency_ms": 1409.5,
+          "examples": [
+            {
+              "gold": "20",
+              "pred": "120",
+              "ok": true,
+              "trace": "t\nAnswer: 120"
+            },
+            {
+              "gold": "250",
+              "pred": "350",
+              "ok": false,
+              "trace": "\u8fbe\u5c14\nAnswer: 350"
+            }
+          ]
+        }
+      },
+      "peak_vram_gb": 5.346
+    }
+  },
+  "stage1b": {
+    "train_gqa": true,
+    "train_hist": [
+      {
+        "step": 1,
+        "ce": 2.3485,
+        "div": 0.6147,
+        "ov": 0.4017,
+        "gate": 0.0998,
+        "gn_gqa": 24.95,
+        "gn_ctrl": 8.19,
+        "gn_gate": 0.02,
+        "elapsed_s": 41.1,
+        "peak_gb": 6.41
+      },
+      {
+        "step": 15,
+        "ce": 0.78,
+        "div": 0.6322,
+        "ov": 0.438,
+        "gate": 0.1498,
+        "gn_gqa": 15.77,
+        "gn_ctrl": 3.41,
+        "gn_gate": 0.25,
+        "elapsed_s": 536.1,
+        "peak_gb": 6.98
+      },
+      {
+        "step": 30,
+        "ce": 0.5485,
+        "div": 0.5818,
+        "ov": 0.4006,
+        "gate": 0.2266,
+        "gn_gqa": 15.31,
+        "gn_ctrl": 5.58,
+        "gn_gate": 0.4,
+        "elapsed_s": 1071.6,
+        "peak_gb": 6.98
+      },
+      {
+        "step": 45,
+        "ce": 1.0042,
+        "div": 0.6116,
+        "ov": 0.4251,
+        "gate": 0.2476,
+        "gn_gqa": 8.15,
+        "gn_ctrl": 1.27,
+        "gn_gate": 0.08,
+        "elapsed_s": 1590.3,
+        "peak_gb": 6.98
+      },
+      {
+        "step": 60,
+        "ce": 0.2868,
+        "div": 0.5973,
+        "ov": 0.4047,
+        "gate": 0.2524,
+        "gn_gqa": 8.12,
+        "gn_ctrl": 1.57,
+        "gn_gate": 0.06,
+        "elapsed_s": 2164.6,
+        "peak_gb": 7.03
+      },
+      {
+        "step": 75,
+        "ce": 0.5617,
+        "div": 0.6377,
+        "ov": 0.4673,
+        "gate": 0.2388,
+        "gn_gqa": 18.63,
+        "gn_ctrl": 0.65,
+        "gn_gate": 0.04,
+        "elapsed_s": 2724.6,
+        "peak_gb": 7.05
+      },
+      {
+        "step": 90,
+        "ce": 0.6711,
+        "div": 0.5877,
+        "ov": 0.4239,
+        "gate": 0.2485,
+        "gn_gqa": 14.11,
+        "gn_ctrl": 1.2,
+        "gn_gate": 0.05,
+        "elapsed_s": 3271.1,
+        "peak_gb": 7.05
+      },
+      {
+        "step": 105,
+        "ce": 0.4469,
+        "div": 0.567,
+        "ov": 0.4192,
+        "gate": 0.2557,
+        "gn_gqa": 6.97,
+        "gn_ctrl": 1.31,
+        "gn_gate": 0.09,
+        "elapsed_s": 3777.0,
+        "peak_gb": 7.05
+      },
+      {
+        "step": 120,
+        "ce": 0.378,
+        "div": 0.5728,
+        "ov": 0.4114,
+        "gate": 0.2488,
+        "gn_gqa": 7.48,
+        "gn_ctrl": 0.87,
+        "gn_gate": 0.09,
+        "elapsed_s": 4313.6,
+        "peak_gb": 7.05
+      },
+      {
+        "step": 135,
+        "ce": 1.1393,
+        "div": 0.5413,
+        "ov": 0.3671,
+        "gate": 0.2611,
+        "gn_gqa": 12.79,
+        "gn_ctrl": 2.25,
+        "gn_gate": 0.13,
+        "elapsed_s": 4871.2,
+        "peak_gb": 7.05
+      },
+      {
+        "step": 140,
+        "ce": 0.5131,
+        "div": 0.5431,
+        "ov": 0.3879,
+        "gate": 0.2546,
+        "gn_gqa": 13.95,
+        "gn_ctrl": 3.42,
+        "gn_gate": 0.07,
+        "elapsed_s": 5070.7,
+        "peak_gb": 7.05
+      }
+    ],
+    "eval_normal": {
+      "condition": "2_stage1b_interleaved",
+      "mode": "interleaved",
+      "tasks": {
+        "synth_chain_id": {
+          "n": 40,
+          "acc": 0.9,
+          "avg_T_vec": 4.45,
+          "avg_K": 2.0,
+          "avg_memo_tokens": 10.8,
+          "overlap_k0_k1": 0.3081,
+          "avg_latency_ms": 3019.1,
+          "examples": [
+            {
+              "gold": "n16",
+              "pred": "n16",
+              "ok": true,
+              "trace": "\nStep: s2=N16\n\nAnswer: N16"
+            },
+            {
+              "gold": "n23",
+              "pred": "n23",
+              "ok": true,
+              "trace": "\nStep: s2=N17\n\nAnswer: N23"
+            }
+          ]
+        },
+        "synth_chain_ood": {
+          "n": 20,
+          "acc": 1.0,
+          "avg_T_vec": 4.5,
+          "avg_K": 2.0,
+          "avg_memo_tokens": 11.0,
+          "overlap_k0_k1": 0.3106,
+          "avg_latency_ms": 2979.9,
+          "examples": [
+            {
+              "gold": "n19",
+              "pred": "n19",
+              "ok": true,
+              "trace": "\nStep: s2=N22\n\nAnswer: N19"
+            },
+            {
+              "gold": "n02",
+              "pred": "n02",
+              "ok": true,
+              "trace": "\nStep: s2=N13\n\nAnswer: N02"
+            }
+          ]
+        },
+        "synth_var_id": {
+          "n": 40,
+          "acc": 0.05,
+          "avg_T_vec": 4.0,
+          "avg_K": 2.0,
+          "avg_memo_tokens": 9.03,
+          "overlap_k0_k1": 0.374,
+          "avg_latency_ms": 2635.4,
+          "examples": [
+            {
+              "gold": "20",
+              "pred": "23",
+              "ok": false,
+              "trace": "\nStep: v1=14\n\nAnswer: 23"
+            },
+            {
+              "gold": "7",
+              "pred": "7",
+              "ok": true,
+              "trace": "\nStep: v6=12\n\nAnswer: 7"
+            }
+          ]
+        },
+        "synth_var_ood": {
+          "n": 20,
+          "acc": 0.0,
+          "avg_T_vec": 4.0,
+          "avg_K": 2.0,
+          "avg_memo_tokens": 9.15,
+          "overlap_k0_k1": 0.3682,
+          "avg_latency_ms": 2623.9,
+          "examples": [
+            {
+              "gold": "-12",
+              "pred": "0",
+              "ok": false,
+              "trace": "\nStep: v8=0\n\nAnswer: 0"
+            },
+            {
+              "gold": "27",
+              "pred": "19",
+              "ok": false,
+              "trace": "\nStep: v5=16\n\nAnswer: 19"
+            }
+          ]
+        },
+        "gsm8k": {
+          "n": 50,
+          "acc": 0.3,
+          "avg_T_vec": 4.92,
+          "avg_K": 2.0,
+          "avg_memo_tokens": 18.34,
+          "overlap_k0_k1": 0.3424,
+          "avg_latency_ms": 3825.3,
+          "examples": [
+            {
+              "gold": "20",
+              "pred": "20",
+              "ok": true,
+              "trace": "\nStep: 75+100=175\n\nStep: 175-50=125\n\nStep: 125*3=375\n\nAnswer: 20"
+            },
+            {
+              "gold": "250",
+              "pred": "350",
+              "ok": false,
+              "trace": "\nStep: 100+50=150\n\nAnswer: 350"
+            }
+          ]
+        },
+        "math500": {
+          "n": 30,
+          "acc": 0.1667,
+          "avg_T_vec": 2.93,
+          "avg_K": 2.0,
+          "avg_memo_tokens": 8.03,
+          "overlap_k0_k1": 0.2924,
+          "avg_latency_ms": 2263.7,
+          "examples": [
+            {
+              "gold": "6",
+              "pred": "2",
+              "ok": false,
+              "trace": "\nAnswer: 2"
+            },
+            {
+              "gold": "3",
+              "pred": "2",
+              "ok": false,
+              "trace": "\nStep: 2\nAnswer: 2"
+            }
+          ]
+        },
+        "bbh": {
+          "n": 40,
+          "acc": 0.35,
+          "avg_T_vec": 2.95,
+          "avg_K": 2.0,
+          "avg_memo_tokens": 12.95,
+          "overlap_k0_k1": 0.3016,
+          "avg_latency_ms": 2831.7,
+          "examples": [
+            {
+              "gold": "true",
+              "pred": "false",
+              "ok": false,
+              "trace": "\nAnswer: False"
+            },
+            {
+              "gold": "true",
+              "pred": "true",
+              "ok": true,
+              "trace": "\nAnswer: True"
+            }
+          ]
+        },
+        "hellaswag": {
+          "task": "hellaswag_val",
+          "n": 120,
+          "acc": 0.7083333333333334,
+          "avg_latency_ms": 1754.6,
+          "peak_vram_gb": 5.44
+        }
+      },
+      "peak_vram_gb": 5.441
+    },
+    "eval_zero_ablation": {
+      "condition": "3_stage1b_zero_ablation",
+      "mode": "interleaved",
+      "tasks": {
+        "synth_chain_id": {
+          "n": 40,
+          "acc": 0.7,
+          "avg_T_vec": 4.35,
+          "avg_K": 2.0,
+          "avg_memo_tokens": 19.18,
+          "overlap_k0_k1": 0.268,
+          "avg_latency_ms": 3641.1,
+          "examples": [
+            {
+              "gold": "n16",
+              "pred": "the 2025\u201326 season is the 127th season in the existence of fc barcelona and the club's 95th season in",
+              "ok": false,
+              "trace": "\nStep: N03\n\n# 2025\u201326 FC Barcelona season\nThe 2025\u201326 season is the 127th season in the existence of FC Barcelona and the club's 95th season in"
+            },
+            {
+              "gold": "n23",
+              "pred": "n23",
+              "ok": true,
+              "trace": "\nStep: s2=N14\n\nAnswer: N23"
+            }
+          ]
+        },
+        "synth_chain_ood": {
+          "n": 20,
+          "acc": 0.7,
+          "avg_T_vec": 4.4,
+          "avg_K": 2.0,
+          "avg_memo_tokens": 20.1,
+          "overlap_k0_k1": 0.2658,
+          "avg_latency_ms": 3735.2,
+          "examples": [
+            {
+              "gold": "n19",
+              "pred": "the 2025\u201326 season is the 127th season in the existence of fc barcelona and the club's 95th",
+              "ok": false,
+              "trace": "\nStep: s2=N22\n\n# 2025\u201326 FC Barcelona season\nThe 2025\u201326 season is the 127th season in the existence of FC Barcelona and the club's 95th"
+            },
+            {
+              "gold": "n02",
+              "pred": "n02",
+              "ok": true,
+              "trace": "\nStep: s2=N05\n\nAnswer: N02"
+            }
+          ]
+        },
+        "synth_var_id": {
+          "n": 40,
+          "acc": 0.15,
+          "avg_T_vec": 2.15,
+          "avg_K": 2.0,
+          "avg_memo_tokens": 26.45,
+          "overlap_k0_k1": 0.335,
+          "avg_latency_ms": 3762.0,
+          "examples": [
+            {
+              "gold": "20",
+              "pred": "20",
+              "ok": true,
+              "trace": "en\nAnswer: 20"
+            },
+            {
+              "gold": "7",
+              "pred": "7",
+              "ok": true,
+              "trace": "4\nStep: v6=12\nen\nStep: v5=14\n-variable\nAnswer: 7"
+            }
+          ]
+        },
+        "synth_var_ood": {
+          "n": 20,
+          "acc": 0.0,
+          "avg_T_vec": 2.0,
+          "avg_K": 2.0,
+          "avg_memo_tokens": 38.8,
+          "overlap_k0_k1": 0.3635,
+          "avg_latency_ms": 4851.0,
+          "examples": [
+            {
+              "gold": "-12",
+              "pred": "93",
+              "ok": false,
+              "trace": "\n# 2025\u201326 FC Porto season\nThe 2025\u201326 season is the 126th season in the existence of FC Porto and the club's 93rd consecutive season in the top flight of Portu"
+            },
+            {
+              "gold": "27",
+              "pred": "20",
+              "ok": false,
+              "trace": "en\nAnswer: 20"
+            }
+          ]
+        },
+        "gsm8k": {
+          "n": 50,
+          "acc": 0.18,
+          "avg_T_vec": 3.48,
+          "avg_K": 2.0,
+          "avg_memo_tokens": 24.26,
+          "overlap_k0_k1": 0.2588,
+          "avg_latency_ms": 3952.1,
+          "examples": [
+            {
+              "gold": "20",
+              "pred": "6",
+              "ok": false,
+              "trace": "\nStep: 75+100=175\nt\nAnswer: 6"
+            },
+            {
+              "gold": "250",
+              "pred": "450",
+              "ok": false,
+              "trace": "\nAnswer: 450"
+            }
+          ]
+        },
+        "math500": {
+          "n": 30,
+          "acc": 0.1667,
+          "avg_T_vec": 2.27,
+          "avg_K": 2.0,
+          "avg_memo_tokens": 14.43,
+          "overlap_k0_k1": 0.2638,
+          "avg_latency_ms": 2752.0,
+          "examples": [
+            {
+              "gold": "6",
+              "pred": "2",
+              "ok": false,
+              "trace": "\nAnswer: 2"
+            },
+            {
+              "gold": "3",
+              "pred": "2",
+              "ok": false,
+              "trace": "\nAnswer: 2"
+            }
+          ]
+        },
+        "bbh": {
+          "n": 40,
+          "acc": 0.35,
+          "avg_T_vec": 2.0,
+          "avg_K": 2.0,
+          "avg_memo_tokens": 14.35,
+          "overlap_k0_k1": 0.2693,
+          "avg_latency_ms": 2555.1,
+          "examples": [
+            {
+              "gold": "true",
+              "pred": "true",
+              "ok": true,
+              "trace": "\nAnswer: True"
+            },
+            {
+              "gold": "true",
+              "pred": "true",
+              "ok": true,
+              "trace": "-1\nAnswer: True"
+            }
+          ]
+        }
+      },
+      "peak_vram_gb": 5.364
+    }
+  },
+  "stage2": {
+    "v_sweep": [
+      {
+        "cost_w": 0.02,
+        "easy_avg_K": 1.0,
+        "hard_avg_K": 2.021,
+        "sel_ce": 0.781,
+        "score": -0.4237
+      },
+      {
+        "cost_w": 0.06,
+        "easy_avg_K": 1.0,
+        "hard_avg_K": 1.967,
+        "sel_ce": 0.781,
+        "score": -0.4425
+      },
+      {
+        "cost_w": 0.12,
+        "easy_avg_K": 1.0,
+        "hard_avg_K": 1.868,
+        "sel_ce": 0.7833,
+        "score": -0.4795
+      },
+      {
+        "cost_w": 0.25,
+        "easy_avg_K": 1.0,
+        "hard_avg_K": 1.57,
+        "sel_ce": 0.8242,
+        "score": -0.6247
+      }
+    ],
+    "h_sweep": [
+      {
+        "cost_w": 0.05,
+        "easy_avg_T": 1.0,
+        "hard_avg_T": 1.897,
+        "sel_ce": 0.9256,
+        "score": -0.6565
+      },
+      {
+        "cost_w": 0.12,
+        "easy_avg_T": 1.0,
+        "hard_avg_T": 1.536,
+        "sel_ce": 0.9428,
+        "score": -0.782
+      },
+      {
+        "cost_w": 0.25,
+        "easy_avg_T": 1.0,
+        "hard_avg_T": 1.0,
+        "sel_ce": 1.0269,
+        "score": -1.0269
+      },
+      {
+        "cost_w": 0.45,
+        "easy_avg_T": 1.0,
+        "hard_avg_T": 1.0,
+        "sel_ce": 1.0269,
+        "score": -1.0269
+      }
+    ],
+    "eval_stage2_dynamic": {
+      "condition": "4_stage2_2d_dynamic",
+      "mode": "interleaved",
+      "tasks": {
+        "synth_chain_id": {
+          "n": 40,
+          "acc": 0.9,
+          "avg_T_vec": 2.05,
+          "avg_K": 1.98,
+          "avg_memo_tokens": 9.4,
+          "overlap_k0_k1": 0.4578,
+          "avg_latency_ms": 2488.3,
+          "examples": [
+            {
+              "gold": "n16",
+              "pred": "n16",
+              "ok": true,
+              "trace": "\nStep: s2=N23\n\nAnswer: N16"
+            },
+            {
+              "gold": "n23",
+              "pred": "n23",
+              "ok": true,
+              "trace": "\nStep: s2=N17\n\nAnswer: N23"
+            }
+          ]
+        },
+        "synth_chain_ood": {
+          "n": 20,
+          "acc": 1.0,
+          "avg_T_vec": 2.2,
+          "avg_K": 1.93,
+          "avg_memo_tokens": 10.6,
+          "overlap_k0_k1": 0.4573,
+          "avg_latency_ms": 2717.1,
+          "examples": [
+            {
+              "gold": "n19",
+              "pred": "n19",
+              "ok": true,
+              "trace": "\nStep: s2=N22\n\nStep: s4=N06\n\nAnswer: N19"
+            },
+            {
+              "gold": "n02",
+              "pred": "n02",
+              "ok": true,
+              "trace": "\nStep: s2=N13\n\nStep: s3=N02\n\nAnswer: N02"
+            }
+          ]
+        },
+        "synth_var_id": {
+          "n": 40,
+          "acc": 0.05,
+          "avg_T_vec": 2.35,
+          "avg_K": 1.93,
+          "avg_memo_tokens": 9.65,
+          "overlap_k0_k1": 0.512,
+          "avg_latency_ms": 2488.8,
+          "examples": [
+            {
+              "gold": "20",
+              "pred": "23",
+              "ok": false,
+              "trace": "\nStep: v1=14\n\nAnswer: 23"
+            },
+            {
+              "gold": "7",
+              "pred": "7",
+              "ok": true,
+              "trace": "\nStep: v6=12\n\nAnswer: 7"
+            }
+          ]
+        },
+        "synth_var_ood": {
+          "n": 20,
+          "acc": 0.0,
+          "avg_T_vec": 2.15,
+          "avg_K": 1.95,
+          "avg_memo_tokens": 9.3,
+          "overlap_k0_k1": 0.4824,
+          "avg_latency_ms": 2390.1,
+          "examples": [
+            {
+              "gold": "-12",
+              "pred": "0",
+              "ok": false,
+              "trace": "\nStep: v8=v6-9\n\nAnswer: 0"
+            },
+            {
+              "gold": "27",
+              "pred": "19",
+              "ok": false,
+              "trace": "\nStep: v5=16\n\nAnswer: 19"
+            }
+          ]
+        },
+        "gsm8k": {
+          "n": 50,
+          "acc": 0.28,
+          "avg_T_vec": 3.8,
+          "avg_K": 2.05,
+          "avg_memo_tokens": 19.26,
+          "overlap_k0_k1": 0.4603,
+          "avg_latency_ms": 3796.3,
+          "examples": [
+            {
+              "gold": "20",
+              "pred": "8",
+              "ok": false,
+              "trace": "\nStep: 75+100=175\n\nStep: 175-50=125\n\nStep: 125*3=375\n\nStep: 375/18000=0.020833333333333334\n-Step: 1/0.020833333333333334=48\n-Step: 48*3=144\n-Step: 144/18=8\nAnsw"
+            },
+            {
+              "gold": "250",
+              "pred": "350",
+              "ok": false,
+              "trace": "\nStep: 100+50=150\n\nAnswer: 350"
+            }
+          ]
+        },
+        "math500": {
+          "n": 30,
+          "acc": 0.1333,
+          "avg_T_vec": 2.13,
+          "avg_K": 2.29,
+          "avg_memo_tokens": 8.57,
+          "overlap_k0_k1": 0.4681,
+          "avg_latency_ms": 2276.0,
+          "examples": [
+            {
+              "gold": "6",
+              "pred": "2",
+              "ok": false,
+              "trace": "\nAnswer: 2"
+            },
+            {
+              "gold": "3",
+              "pred": "2",
+              "ok": false,
+              "trace": "\nStep: 2"
+            }
+          ]
+        },
+        "bbh": {
+          "n": 40,
+          "acc": 0.275,
+          "avg_T_vec": 1.48,
+          "avg_K": 1.25,
+          "avg_memo_tokens": 14.43,
+          "overlap_k0_k1": 0.4012,
+          "avg_latency_ms": 2675.9,
+          "examples": [
+            {
+              "gold": "true",
+              "pred": "false",
+              "ok": false,
+              "trace": "\nAnswer: False"
+            },
+            {
+              "gold": "true",
+              "pred": "true",
+              "ok": true,
+              "trace": "\nAnswer: true"
+            }
+          ]
+        },
+        "hellaswag": {
+          "task": "hellaswag_val",
+          "n": 120,
+          "acc": 0.7,
+          "avg_latency_ms": 1765.1,
+          "peak_vram_gb": 5.36
+        }
+      },
+      "peak_vram_gb": 5.365
+    }
+  }
+}

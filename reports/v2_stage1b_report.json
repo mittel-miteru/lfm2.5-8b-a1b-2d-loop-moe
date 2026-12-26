@@ -1,0 +1,446 @@
+{
+  "opt_steps": 260,
+  "use_shared_expert": true,
+  "train_hist": [
+    {
+      "step": 1,
+      "ce": 1.9958,
+      "kl": 0.0,
+      "div": 0.9665,
+      "ov": 0.7944,
+      "gate": 0.0998,
+      "gn_gqa": 26.73,
+      "gn_ctrl": 3.7,
+      "gn_gate": 0.01,
+      "elapsed_s": 28.5,
+      "peak_gb": 6.36
+    },
+    {
+      "step": 20,
+      "ce": 1.0955,
+      "kl": 0.0167,
+      "div": 0.9481,
+      "ov": 0.7589,
+      "gate": 0.1287,
+      "gn_gqa": 6.64,
+      "gn_ctrl": 0.52,
+      "gn_gate": 0.09,
+      "elapsed_s": 568.3,
+      "peak_gb": 7.26
+    },
+    {
+      "step": 40,
+      "ce": 0.7097,
+      "kl": 0.0,
+      "div": 0.9198,
+      "ov": 0.7063,
+      "gate": 0.1382,
+      "gn_gqa": 5.23,
+      "gn_ctrl": 0.44,
+      "gn_gate": 0.07,
+      "elapsed_s": 1111.7,
+      "peak_gb": 7.26
+    },
+    {
+      "step": 60,
+      "ce": 1.0942,
+      "kl": 0.0,
+      "div": 0.8703,
+      "ov": 0.6513,
+      "gate": 0.1341,
+      "gn_gqa": 5.1,
+      "gn_ctrl": 0.41,
+      "gn_gate": 0.03,
+      "elapsed_s": 1636.9,
+      "peak_gb": 7.3
+    },
+    {
+      "step": 80,
+      "ce": 0.3044,
+      "kl": 0.0,
+      "div": 0.8249,
+      "ov": 0.5917,
+      "gate": 0.1333,
+      "gn_gqa": 2.59,
+      "gn_ctrl": 0.22,
+      "gn_gate": 0.03,
+      "elapsed_s": 2164.7,
+      "peak_gb": 7.3
+    },
+    {
+      "step": 100,
+      "ce": 1.2177,
+      "kl": 0.0,
+      "div": 0.8537,
+      "ov": 0.6522,
+      "gate": 0.1373,
+      "gn_gqa": 7.67,
+      "gn_ctrl": 0.59,
+      "gn_gate": 0.05,
+      "elapsed_s": 2681.7,
+      "peak_gb": 7.3
+    },
+    {
+      "step": 120,
+      "ce": 1.0269,
+      "kl": 0.0,
+      "div": 0.7108,
+      "ov": 0.4515,
+      "gate": 0.1401,
+      "gn_gqa": 6.56,
+      "gn_ctrl": 0.55,
+      "gn_gate": 0.05,
+      "elapsed_s": 3284.2,
+      "peak_gb": 7.38
+    },
+    {
+      "step": 140,
+      "ce": 0.1702,
+      "kl": 0.0,
+      "div": 0.6399,
+      "ov": 0.3901,
+      "gate": 0.1754,
+      "gn_gqa": 9.84,
+      "gn_ctrl": 1.15,
+      "gn_gate": 0.03,
+      "elapsed_s": 3798.7,
+      "peak_gb": 7.38
+    },
+    {
+      "step": 160,
+      "ce": 1.8479,
+      "kl": 0.0364,
+      "div": 0.6337,
+      "ov": 0.3803,
+      "gate": 0.1509,
+      "gn_gqa": 6.41,
+      "gn_ctrl": 0.49,
+      "gn_gate": 0.06,
+      "elapsed_s": 4337.1,
+      "peak_gb": 7.38
+    },
+    {
+      "step": 180,
+      "ce": 0.3882,
+      "kl": 0.0,
+      "div": 0.5001,
+      "ov": 0.2384,
+      "gate": 0.1666,
+      "gn_gqa": 16.41,
+      "gn_ctrl": 0.51,
+      "gn_gate": 0.03,
+      "elapsed_s": 4872.3,
+      "peak_gb": 7.38
+    },
+    {
+      "step": 200,
+      "ce": 1.1919,
+      "kl": 0.0,
+      "div": 0.566,
+      "ov": 0.3176,
+      "gate": 0.1374,
+      "gn_gqa": 4.84,
+      "gn_ctrl": 0.4,
+      "gn_gate": 0.03,
+      "elapsed_s": 5408.8,
+      "peak_gb": 7.38
+    },
+    {
+      "step": 220,
+      "ce": 1.2156,
+      "kl": 0.0819,
+      "div": 0.5189,
+      "ov": 0.2671,
+      "gate": 0.1523,
+      "gn_gqa": 3.53,
+      "gn_ctrl": 0.16,
+      "gn_gate": 0.01,
+      "elapsed_s": 6025.6,
+      "peak_gb": 7.38
+    },
+    {
+      "step": 240,
+      "ce": 0.3344,
+      "kl": 0.0,
+      "div": 0.5218,
+      "ov": 0.2903,
+      "gate": 0.1482,
+      "gn_gqa": 5.68,
+      "gn_ctrl": 0.66,
+      "gn_gate": 0.07,
+      "elapsed_s": 6548.6,
+      "peak_gb": 7.38
+    },
+    {
+      "step": 260,
+      "ce": 1.2239,
+      "kl": 0.06,
+      "div": 0.5714,
+      "ov": 0.3017,
+      "gate": 0.1256,
+      "gn_gqa": 3.97,
+      "gn_ctrl": 0.15,
+      "gn_gate": 0.01,
+      "elapsed_s": 7071.8,
+      "peak_gb": 7.38
+    }
+  ],
+  "eval_normal": {
+    "condition": "v2_2_stage1b_interleaved",
+    "mode": "interleaved",
+    "tasks": {
+      "synth_chain_id": {
+        "n": 40,
+        "acc": 0.725,
+        "avg_T_vec": 2.0,
+        "avg_K": 2.0,
+        "avg_memo_tokens": 1.0,
+        "overlap_k0_k1": 0.2891,
+        "avg_latency_ms": 1328.8,
+        "examples": [
+          {
+            "gold": "n16",
+            "pred": "n16",
+            "ok": true,
+            "trace": "\nAnswer: N16"
+          },
+          {
+            "gold": "n23",
+            "pred": "n08",
+            "ok": false,
+            "trace": "\nAnswer: N08"
+          }
+        ]
+      },
+      "synth_chain_ood": {
+        "n": 20,
+        "acc": 0.7,
+        "avg_T_vec": 2.0,
+        "avg_K": 2.0,
+        "avg_memo_tokens": 1.0,
+        "overlap_k0_k1": 0.2875,
+        "avg_latency_ms": 1321.9,
+        "examples": [
+          {
+            "gold": "n19",
+            "pred": "n19",
+            "ok": true,
+            "trace": "\nAnswer: N19"
+          },
+          {
+            "gold": "n02",
+            "pred": "n10",
+            "ok": false,
+            "trace": "\nAnswer: N10"
+          }
+        ]
+      },
+      "synth_var_id": {
+        "n": 40,
+        "acc": 0.175,
+        "avg_T_vec": 4.45,
+        "avg_K": 2.0,
+        "avg_memo_tokens": 17.27,
+        "overlap_k0_k1": 0.2683,
+        "avg_latency_ms": 3295.0,
+        "examples": [
+          {
+            "gold": "20",
+            "pred": "14",
+            "ok": false,
+            "trace": "\nAnswer: 14"
+          },
+          {
+            "gold": "7",
+            "pred": "8",
+            "ok": false,
+            "trace": "\nAnswer: 8"
+          }
+        ]
+      },
+      "synth_var_ood": {
+        "n": 20,
+        "acc": 0.05,
+        "avg_T_vec": 6.2,
+        "avg_K": 2.0,
+        "avg_memo_tokens": 14.45,
+        "overlap_k0_k1": 0.2846,
+        "avg_latency_ms": 3412.7,
+        "examples": [
+          {
+            "gold": "-12",
+            "pred": "14",
+            "ok": false,
+            "trace": "\n\n\n\nAnswer: 14"
+          },
+          {
+            "gold": "27",
+            "pred": "30",
+            "ok": false,
+            "trace": "\nStep: v1=14+8=22\n\nStep: v5=22+3=25\n\nAnswer: 30"
+          }
+        ]
+      },
+      "gsm8k": {
+        "n": 50,
+        "acc": 0.62,
+        "avg_T_vec": 7.2,
+        "avg_K": 2.0,
+        "avg_memo_tokens": 76.96,
+        "overlap_k0_k1": 0.2761,
+        "avg_latency_ms": 9854.6,
+        "examples": [
+          {
+            "gold": "20",
+            "pred": "0.05",
+            "ok": false,
+            "trace": "\nStep: The train travels 75 + 100 = 175 miles from the first city to the second city and 175 - 50 = 125 miles from the third city to the first city.\n\nStep: The "
+          },
+          {
+            "gold": "250",
+            "pred": "350",
+            "ok": false,
+            "trace": "\nStep: On the second day, Sloane counted 100 + 50 = 150 customers.\n\nStep: On the third day, Sloane counted 500 - 150 = 350 customers.\n\nAnswer: 350"
+          }
+        ]
+      },
+      "math500": {
+        "n": 30,
+        "acc": 0.2333,
+        "avg_T_vec": 6.2,
+        "avg_K": 2.0,
+        "avg_memo_tokens": 81.83,
+        "overlap_k0_k1": 0.2969,
+        "avg_latency_ms": 9930.8,
+        "examples": [
+          {
+            "gold": "6",
+            "pred": "2",
+            "ok": false,
+            "trace": "\nStep: Let $c$ be a root of the equation. Then $c^2 - 2$ is also a root of the equation.\n\nStep: We can write the equation as $(x - c)(x - (c^2 - 2)) = 0.$\n\nStep"
+          },
+          {
+            "gold": "3",
+            "pred": "2",
+            "ok": false,
+            "trace": "\nStep: We can use the change of base formula to write each logarithm in terms of $\\log_2$:\n\nStep: $\\log_2{3} = \\frac{\\log_2{3}}{\\log_2{2}} = \\frac{\\log_2{3}}{1}"
+          }
+        ]
+      },
+      "bbh": {
+        "n": 40,
+        "acc": 0.35,
+        "avg_T_vec": 2.0,
+        "avg_K": 2.0,
+        "avg_memo_tokens": 7.92,
+        "overlap_k0_k1": 0.237,
+        "avg_latency_ms": 1884.0,
+        "examples": [
+          {
+            "gold": "true",
+            "pred": "false",
+            "ok": false,
+            "trace": "\nAnswer: False"
+          },
+          {
+            "gold": "true",
+            "pred": "true",
+            "ok": true,
+            "trace": "\nAnswer: True"
+          }
+        ]
+      },
+      "hellaswag": {
+        "task": "hellaswag_val",
+        "n": 120,
+        "acc": 0.7416666666666667,
+        "avg_latency_ms": 1697.3,
+        "peak_vram_gb": 5.6
+      }
+    },
+    "peak_vram_gb": 5.603
+  },
+  "eval_zero_ablation": {
+    "condition": "v2_3_stage1b_zero_ablation",
+    "mode": "interleaved",
+    "tasks": {
+      "synth_chain_id": {
+        "n": 40,
+        "acc": 0.075,
+        "avg_T_vec": 7.75,
+        "avg_K": 2.0,
+        "avg_memo_tokens": 42.2,
+        "overlap_k0_k1": 0.3121,
+        "avg_latency_ms": 6278.0
+      },
+      "synth_chain_ood": {
+        "n": 20,
+        "acc": 0.2,
+        "avg_T_vec": 7.7,
+        "avg_K": 2.0,
+        "avg_memo_tokens": 42.0,
+        "overlap_k0_k1": 0.3099,
+        "avg_latency_ms": 6302.0
+      },
+      "synth_var_id": {
+        "n": 40,
+        "acc": 0.1,
+        "avg_T_vec": 6.4,
+        "avg_K": 2.0,
+        "avg_memo_tokens": 38.7,
+        "overlap_k0_k1": 0.2069,
+        "avg_latency_ms": 5584.0
+      },
+      "synth_var_ood": {
+        "n": 20,
+        "acc": 0.05,
+        "avg_T_vec": 6.3,
+        "avg_K": 2.0,
+        "avg_memo_tokens": 40.6,
+        "overlap_k0_k1": 0.1937,
+        "avg_latency_ms": 5683.0
+      },
+      "gsm8k": {
+        "n": 50,
+        "acc": 0.42,
+        "avg_T_vec": 6.72,
+        "avg_K": 2.0,
+        "avg_memo_tokens": 91.9,
+        "overlap_k0_k1": 0.1941,
+        "avg_latency_ms": 11073.0
+      },
+      "math500": {
+        "n": 30,
+        "acc": 0.267,
+        "avg_T_vec": 7.0,
+        "avg_K": 2.0,
+        "avg_memo_tokens": 102.0,
+        "overlap_k0_k1": 0.1903,
+        "avg_latency_ms": 11941.0
+      },
+      "bbh": {
+        "n": 40,
+        "acc": 0.125,
+        "avg_T_vec": 3.8,
+        "avg_K": 2.0,
+        "avg_memo_tokens": 21.5,
+        "overlap_k0_k1": 0.2548,
+        "avg_latency_ms": 3431.2,
+        "examples": [
+          {
+            "gold": "true",
+            "pred": "false",
+            "ok": false,
+            "trace": " the\n    answer is true\n    the answer is false\n    the answer is not true\n    the answer is not false\nAnswer: false"
+          },
+          {
+            "gold": "true",
+            "pred": "true",
+            "ok": true,
+            "trace": "3\nAnswer: True"
+          }
+        ]
+      }
+    }
+  }
+}

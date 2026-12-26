@@ -1,0 +1,115 @@
+{
+  "hardware": {
+    "gpu_name": "Tesla T4",
+    "gpu_vram_gb": 14.56,
+    "sm_capability": "7.5",
+    "cpu_ram_gb": 12.67
+  },
+  "quantization_guardrail": {
+    "allocated_vram_gb": 4.903,
+    "reserved_vram_gb": 4.943,
+    "trainable_params": 77396352,
+    "frozen_elements": 4334368768,
+    "dtype_breakdown": {
+      "torch.float16": 263796736,
+      "nf4_uint8_packed": 4070572032,
+      "torch.float32": 77396352
+    },
+    "load_sec": 128.0,
+    "expert_fp_slip_count": 0
+  },
+  "sanity_1pass_output": " Paris\n\nQuestion: What is the largest planet in our solar",
+  "benchmarks": [
+    {
+      "name": "A_all_tokens_K2_T2_seq512",
+      "seq_len": 491,
+      "t_vec": 2,
+      "active_k": 2,
+      "loop_only_lat": false,
+      "step_sec": 7.89,
+      "peak_vram_gb": 6.46,
+      "ce_loss": 5.9125,
+      "div_loss": 0.9706,
+      "overlap_k0_k1": 0.72,
+      "mean_gate": 0.0474,
+      "layer2_unique_hits": 23,
+      "vec_norms": [
+        0.862,
+        0.863
+      ],
+      "vec_grad_norms": [
+        2.68924,
+        2.18283
+      ],
+      "vec_adj_cos": [
+        0.4332
+      ],
+      "gqa_grad_norm_sum": 246.7462,
+      "ctrl_grad_norm_sum": 16.0782,
+      "special_emb_grad_norm": 15.4751
+    },
+    {
+      "name": "B_lat_only_K2_T2_seq512",
+      "seq_len": 491,
+      "t_vec": 2,
+      "active_k": 2,
+      "loop_only_lat": true,
+      "step_sec": 6.63,
+      "peak_vram_gb": 5.837,
+      "ce_loss": 5.9901,
+      "div_loss": 0.9594,
+      "overlap_k0_k1": 0.7375,
+      "mean_gate": 0.0474,
+      "layer2_unique_hits": 23,
+      "vec_norms": [
+        0.863,
+        0.863
+      ],
+      "vec_grad_norms": [
+        3.05318,
+        2.17427
+      ],
+      "vec_adj_cos": [
+        0.4314
+      ],
+      "gqa_grad_norm_sum": 251.1262,
+      "ctrl_grad_norm_sum": 19.0519,
+      "special_emb_grad_norm": 18.4343
+    },
+    {
+      "name": "C_shortconv_diag_T4_seq256",
+      "seq_len": 244,
+      "t_vec": 4,
+      "active_k": 2,
+      "loop_only_lat": true,
+      "step_sec": 9.9,
+      "peak_vram_gb": 5.784,
+      "ce_loss": 5.2387,
+      "div_loss": 0.9592,
+      "overlap_k0_k1": 0.7153,
+      "mean_gate": 0.0474,
+      "layer2_unique_hits": 24,
+      "vec_norms": [
+        0.863,
+        0.863,
+        0.863,
+        0.863
+      ],
+      "vec_grad_norms": [
+        112.24378,
+        25.01557,
+        7.24,
+        4.36793
+      ],
+      "vec_adj_cos": [
+        0.2529,
+        -0.0104,
+        0.5947
+      ],
+      "gqa_grad_norm_sum": 2881.0573,
+      "ctrl_grad_norm_sum": 535.0928,
+      "special_emb_grad_norm": 521.3943
+    }
+  ],
+  "checkpoint_mb": 175.28
+}

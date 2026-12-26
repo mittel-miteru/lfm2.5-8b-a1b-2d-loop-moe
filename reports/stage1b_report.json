@@ -1,0 +1,480 @@
+{
+  "train_gqa": true,
+  "train_hist": [
+    {
+      "step": 1,
+      "ce": 2.3485,
+      "div": 0.6147,
+      "ov": 0.4017,
+      "gate": 0.0998,
+      "gn_gqa": 24.95,
+      "gn_ctrl": 8.19,
+      "gn_gate": 0.02,
+      "elapsed_s": 41.1,
+      "peak_gb": 6.41
+    },
+    {
+      "step": 15,
+      "ce": 0.78,
+      "div": 0.6322,
+      "ov": 0.438,
+      "gate": 0.1498,
+      "gn_gqa": 15.77,
+      "gn_ctrl": 3.41,
+      "gn_gate": 0.25,
+      "elapsed_s": 536.1,
+      "peak_gb": 6.98
+    },
+    {
+      "step": 30,
+      "ce": 0.5485,
+      "div": 0.5818,
+      "ov": 0.4006,
+      "gate": 0.2266,
+      "gn_gqa": 15.31,
+      "gn_ctrl": 5.58,
+      "gn_gate": 0.4,
+      "elapsed_s": 1071.6,
+      "peak_gb": 6.98
+    },
+    {
+      "step": 45,
+      "ce": 1.0042,
+      "div": 0.6116,
+      "ov": 0.4251,
+      "gate": 0.2476,
+      "gn_gqa": 8.15,
+      "gn_ctrl": 1.27,
+      "gn_gate": 0.08,
+      "elapsed_s": 1590.3,
+      "peak_gb": 6.98
+    },
+    {
+      "step": 60,
+      "ce": 0.2868,
+      "div": 0.5973,
+      "ov": 0.4047,
+      "gate": 0.2524,
+      "gn_gqa": 8.12,
+      "gn_ctrl": 1.57,
+      "gn_gate": 0.06,
+      "elapsed_s": 2164.6,
+      "peak_gb": 7.03
+    },
+    {
+      "step": 75,
+      "ce": 0.5617,
+      "div": 0.6377,
+      "ov": 0.4673,
+      "gate": 0.2388,
+      "gn_gqa": 18.63,
+      "gn_ctrl": 0.65,
+      "gn_gate": 0.04,
+      "elapsed_s": 2724.6,
+      "peak_gb": 7.05
+    },
+    {
+      "step": 90,
+      "ce": 0.6711,
+      "div": 0.5877,
+      "ov": 0.4239,
+      "gate": 0.2485,
+      "gn_gqa": 14.11,
+      "gn_ctrl": 1.2,
+      "gn_gate": 0.05,
+      "elapsed_s": 3271.1,
+      "peak_gb": 7.05
+    },
+    {
+      "step": 105,
+      "ce": 0.4469,
+      "div": 0.567,
+      "ov": 0.4192,
+      "gate": 0.2557,
+      "gn_gqa": 6.97,
+      "gn_ctrl": 1.31,
+      "gn_gate": 0.09,
+      "elapsed_s": 3777.0,
+      "peak_gb": 7.05
+    },
+    {
+      "step": 120,
+      "ce": 0.378,
+      "div": 0.5728,
+      "ov": 0.4114,
+      "gate": 0.2488,
+      "gn_gqa": 7.48,
+      "gn_ctrl": 0.87,
+      "gn_gate": 0.09,
+      "elapsed_s": 4313.6,
+      "peak_gb": 7.05
+    },
+    {
+      "step": 135,
+      "ce": 1.1393,
+      "div": 0.5413,
+      "ov": 0.3671,
+      "gate": 0.2611,
+      "gn_gqa": 12.79,
+      "gn_ctrl": 2.25,
+      "gn_gate": 0.13,
+      "elapsed_s": 4871.2,
+      "peak_gb": 7.05
+    },
+    {
+      "step": 140,
+      "ce": 0.5131,
+      "div": 0.5431,
+      "ov": 0.3879,
+      "gate": 0.2546,
+      "gn_gqa": 13.95,
+      "gn_ctrl": 3.42,
+      "gn_gate": 0.07,
+      "elapsed_s": 5070.7,
+      "peak_gb": 7.05
+    }
+  ],
+  "eval_normal": {
+    "condition": "2_stage1b_interleaved",
+    "mode": "interleaved",
+    "tasks": {
+      "synth_chain_id": {
+        "n": 40,
+        "acc": 0.9,
+        "avg_T_vec": 4.45,
+        "avg_K": 2.0,
+        "avg_memo_tokens": 10.8,
+        "overlap_k0_k1": 0.3081,
+        "avg_latency_ms": 3019.1,
+        "examples": [
+          {
+            "gold": "n16",
+            "pred": "n16",
+            "ok": true,
+            "trace": "\nStep: s2=N16\n\nAnswer: N16"
+          },
+          {
+            "gold": "n23",
+            "pred": "n23",
+            "ok": true,
+            "trace": "\nStep: s2=N17\n\nAnswer: N23"
+          }
+        ]
+      },
+      "synth_chain_ood": {
+        "n": 20,
+        "acc": 1.0,
+        "avg_T_vec": 4.5,
+        "avg_K": 2.0,
+        "avg_memo_tokens": 11.0,
+        "overlap_k0_k1": 0.3106,
+        "avg_latency_ms": 2979.9,
+        "examples": [
+          {
+            "gold": "n19",
+            "pred": "n19",
+            "ok": true,
+            "trace": "\nStep: s2=N22\n\nAnswer: N19"
+          },
+          {
+            "gold": "n02",
+            "pred": "n02",
+            "ok": true,
+            "trace": "\nStep: s2=N13\n\nAnswer: N02"
+          }
+        ]
+      },
+      "synth_var_id": {
+        "n": 40,
+        "acc": 0.05,
+        "avg_T_vec": 4.0,
+        "avg_K": 2.0,
+        "avg_memo_tokens": 9.03,
+        "overlap_k0_k1": 0.374,
+        "avg_latency_ms": 2635.4,
+        "examples": [
+          {
+            "gold": "20",
+            "pred": "23",
+            "ok": false,
+            "trace": "\nStep: v1=14\n\nAnswer: 23"
+          },
+          {
+            "gold": "7",
+            "pred": "7",
+            "ok": true,
+            "trace": "\nStep: v6=12\n\nAnswer: 7"
+          }
+        ]
+      },
+      "synth_var_ood": {
+        "n": 20,
+        "acc": 0.0,
+        "avg_T_vec": 4.0,
+        "avg_K": 2.0,
+        "avg_memo_tokens": 9.15,
+        "overlap_k0_k1": 0.3682,
+        "avg_latency_ms": 2623.9,
+        "examples": [
+          {
+            "gold": "-12",
+            "pred": "0",
+            "ok": false,
+            "trace": "\nStep: v8=0\n\nAnswer: 0"
+          },
+          {
+            "gold": "27",
+            "pred": "19",
+            "ok": false,
+            "trace": "\nStep: v5=16\n\nAnswer: 19"
+          }
+        ]
+      },
+      "gsm8k": {
+        "n": 50,
+        "acc": 0.3,
+        "avg_T_vec": 4.92,
+        "avg_K": 2.0,
+        "avg_memo_tokens": 18.34,
+        "overlap_k0_k1": 0.3424,
+        "avg_latency_ms": 3825.3,
+        "examples": [
+          {
+            "gold": "20",
+            "pred": "20",
+            "ok": true,
+            "trace": "\nStep: 75+100=175\n\nStep: 175-50=125\n\nStep: 125*3=375\n\nAnswer: 20"
+          },
+          {
+            "gold": "250",
+            "pred": "350",
+            "ok": false,
+            "trace": "\nStep: 100+50=150\n\nAnswer: 350"
+          }
+        ]
+      },
+      "math500": {
+        "n": 30,
+        "acc": 0.1667,
+        "avg_T_vec": 2.93,
+        "avg_K": 2.0,
+        "avg_memo_tokens": 8.03,
+        "overlap_k0_k1": 0.2924,
+        "avg_latency_ms": 2263.7,
+        "examples": [
+          {
+            "gold": "6",
+            "pred": "2",
+            "ok": false,
+            "trace": "\nAnswer: 2"
+          },
+          {
+            "gold": "3",
+            "pred": "2",
+            "ok": false,
+            "trace": "\nStep: 2\nAnswer: 2"
+          }
+        ]
+      },
+      "bbh": {
+        "n": 40,
+        "acc": 0.35,
+        "avg_T_vec": 2.95,
+        "avg_K": 2.0,
+        "avg_memo_tokens": 12.95,
+        "overlap_k0_k1": 0.3016,
+        "avg_latency_ms": 2831.7,
+        "examples": [
+          {
+            "gold": "true",
+            "pred": "false",
+            "ok": false,
+            "trace": "\nAnswer: False"
+          },
+          {
+            "gold": "true",
+            "pred": "true",
+            "ok": true,
+            "trace": "\nAnswer: True"
+          }
+        ]
+      },
+      "hellaswag": {
+        "task": "hellaswag_val",
+        "n": 120,
+        "acc": 0.7083333333333334,
+        "avg_latency_ms": 1754.6,
+        "peak_vram_gb": 5.44
+      }
+    },
+    "peak_vram_gb": 5.441
+  },
+  "eval_zero_ablation": {
+    "condition": "3_stage1b_zero_ablation",
+    "mode": "interleaved",
+    "tasks": {
+      "synth_chain_id": {
+        "n": 40,
+        "acc": 0.7,
+        "avg_T_vec": 4.35,
+        "avg_K": 2.0,
+        "avg_memo_tokens": 19.18,
+        "overlap_k0_k1": 0.268,
+        "avg_latency_ms": 3641.1,
+        "examples": [
+          {
+            "gold": "n16",
+            "pred": "the 2025\u201326 season is the 127th season in the existence of fc barcelona and the club's 95th season in",
+            "ok": false,
+            "trace": "\nStep: N03\n\n# 2025\u201326 FC Barcelona season\nThe 2025\u201326 season is the 127th season in the existence of FC Barcelona and the club's 95th season in"
+          },
+          {
+            "gold": "n23",
+            "pred": "n23",
+            "ok": true,
+            "trace": "\nStep: s2=N14\n\nAnswer: N23"
+          }
+        ]
+      },
+      "synth_chain_ood": {
+        "n": 20,
+        "acc": 0.7,
+        "avg_T_vec": 4.4,
+        "avg_K": 2.0,
+        "avg_memo_tokens": 20.1,
+        "overlap_k0_k1": 0.2658,
+        "avg_latency_ms": 3735.2,
+        "examples": [
+          {
+            "gold": "n19",
+            "pred": "the 2025\u201326 season is the 127th season in the existence of fc barcelona and the club's 95th",
+            "ok": false,
+            "trace": "\nStep: s2=N22\n\n# 2025\u201326 FC Barcelona season\nThe 2025\u201326 season is the 127th season in the existence of FC Barcelona and the club's 95th"
+          },
+          {
+            "gold": "n02",
+            "pred": "n02",
+            "ok": true,
+            "trace": "\nStep: s2=N05\n\nAnswer: N02"
+          }
+        ]
+      },
+      "synth_var_id": {
+        "n": 40,
+        "acc": 0.15,
+        "avg_T_vec": 2.15,
+        "avg_K": 2.0,
+        "avg_memo_tokens": 26.45,
+        "overlap_k0_k1": 0.335,
+        "avg_latency_ms": 3762.0,
+        "examples": [
+          {
+            "gold": "20",
+            "pred": "20",
+            "ok": true,
+            "trace": "en\nAnswer: 20"
+          },
+          {
+            "gold": "7",
+            "pred": "7",
+            "ok": true,
+            "trace": "4\nStep: v6=12\nen\nStep: v5=14\n-variable\nAnswer: 7"
+          }
+        ]
+      },
+      "synth_var_ood": {
+        "n": 20,
+        "acc": 0.0,
+        "avg_T_vec": 2.0,
+        "avg_K": 2.0,
+        "avg_memo_tokens": 38.8,
+        "overlap_k0_k1": 0.3635,
+        "avg_latency_ms": 4851.0,
+        "examples": [
+          {
+            "gold": "-12",
+            "pred": "93",
+            "ok": false,
+            "trace": "\n# 2025\u201326 FC Porto season\nThe 2025\u201326 season is the 126th season in the existence of FC Porto and the club's 93rd consecutive season in the top flight of Portu"
+          },
+          {
+            "gold": "27",
+            "pred": "20",
+            "ok": false,
+            "trace": "en\nAnswer: 20"
+          }
+        ]
+      },
+      "gsm8k": {
+        "n": 50,
+        "acc": 0.18,
+        "avg_T_vec": 3.48,
+        "avg_K": 2.0,
+        "avg_memo_tokens": 24.26,
+        "overlap_k0_k1": 0.2588,
+        "avg_latency_ms": 3952.1,
+        "examples": [
+          {
+            "gold": "20",
+            "pred": "6",
+            "ok": false,
+            "trace": "\nStep: 75+100=175\nt\nAnswer: 6"
+          },
+          {
+            "gold": "250",
+            "pred": "450",
+            "ok": false,
+            "trace": "\nAnswer: 450"
+          }
+        ]
+      },
+      "math500": {
+        "n": 30,
+        "acc": 0.1667,
+        "avg_T_vec": 2.27,
+        "avg_K": 2.0,
+        "avg_memo_tokens": 14.43,
+        "overlap_k0_k1": 0.2638,
+        "avg_latency_ms": 2752.0,
+        "examples": [
+          {
+            "gold": "6",
+            "pred": "2",
+            "ok": false,
+            "trace": "\nAnswer: 2"
+          },
+          {
+            "gold": "3",
+            "pred": "2",
+            "ok": false,
+            "trace": "\nAnswer: 2"
+          }
+        ]
+      },
+      "bbh": {
+        "n": 40,
+        "acc": 0.35,
+        "avg_T_vec": 2.0,
+        "avg_K": 2.0,
+        "avg_memo_tokens": 14.35,
+        "overlap_k0_k1": 0.2693,
+        "avg_latency_ms": 2555.1,
+        "examples": [
+          {
+            "gold": "true",
+            "pred": "true",
+            "ok": true,
+            "trace": "\nAnswer: True"
+          },
+          {
+            "gold": "true",
+            "pred": "true",
+            "ok": true,
+            "trace": "-1\nAnswer: True"
+          }
+        ]
+      }
+    },
+    "peak_vram_gb": 5.364
+  }
+}

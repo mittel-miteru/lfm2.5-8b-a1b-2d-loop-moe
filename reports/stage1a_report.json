@@ -1,0 +1,367 @@
+{
+  "winner_tag": "probe_gqa_lowlr",
+  "train_gqa": true,
+  "train_hist": [
+    {
+      "step": 1,
+      "ce": 0.3829,
+      "div": 0.8018,
+      "ov": 0.5688,
+      "gate": 0.0998,
+      "gnorm": 11.514,
+      "elapsed_s": 27.4,
+      "peak_gb": 5.98
+    },
+    {
+      "step": 10,
+      "ce": 0.2119,
+      "div": 0.7765,
+      "ov": 0.5549,
+      "gate": 0.0998,
+      "gnorm": 10.335,
+      "elapsed_s": 226.6,
+      "peak_gb": 6.51
+    },
+    {
+      "step": 20,
+      "ce": 0.3818,
+      "div": 0.6475,
+      "ov": 0.4269,
+      "gate": 0.0997,
+      "gnorm": 8.668,
+      "elapsed_s": 442.8,
+      "peak_gb": 6.51
+    },
+    {
+      "step": 30,
+      "ce": 0.1873,
+      "div": 0.6101,
+      "ov": 0.4375,
+      "gate": 0.0998,
+      "gnorm": 6.663,
+      "elapsed_s": 641.0,
+      "peak_gb": 6.51
+    },
+    {
+      "step": 40,
+      "ce": 0.351,
+      "div": 0.5649,
+      "ov": 0.363,
+      "gate": 0.0998,
+      "gnorm": 13.094,
+      "elapsed_s": 871.1,
+      "peak_gb": 6.51
+    },
+    {
+      "step": 50,
+      "ce": 0.6077,
+      "div": 0.5319,
+      "ov": 0.3352,
+      "gate": 0.0998,
+      "gnorm": 18.214,
+      "elapsed_s": 1092.2,
+      "peak_gb": 6.51
+    },
+    {
+      "step": 60,
+      "ce": 0.4581,
+      "div": 0.516,
+      "ov": 0.3273,
+      "gate": 0.0998,
+      "gnorm": 21.758,
+      "elapsed_s": 1314.7,
+      "peak_gb": 6.51
+    },
+    {
+      "step": 70,
+      "ce": 0.5471,
+      "div": 0.4815,
+      "ov": 0.3281,
+      "gate": 0.0998,
+      "gnorm": 27.707,
+      "elapsed_s": 1536.6,
+      "peak_gb": 6.51
+    },
+    {
+      "step": 80,
+      "ce": 0.3369,
+      "div": 0.487,
+      "ov": 0.313,
+      "gate": 0.0998,
+      "gnorm": 11.414,
+      "elapsed_s": 1735.3,
+      "peak_gb": 6.51
+    },
+    {
+      "step": 90,
+      "ce": 0.2545,
+      "div": 0.4938,
+      "ov": 0.3288,
+      "gate": 0.0998,
+      "gnorm": 10.055,
+      "elapsed_s": 1971.7,
+      "peak_gb": 6.51
+    },
+    {
+      "step": 100,
+      "ce": 0.2299,
+      "div": 0.4824,
+      "ov": 0.3167,
+      "gate": 0.0998,
+      "gnorm": 9.824,
+      "elapsed_s": 2198.4,
+      "peak_gb": 6.51
+    }
+  ],
+  "eval_normal": {
+    "condition": "stage1a_normal",
+    "mode": "single_lat",
+    "tasks": {
+      "synth_chain_id": {
+        "n": 40,
+        "acc": 0.925,
+        "avg_T_vec": 2.0,
+        "avg_K": 2.0,
+        "avg_memo_tokens": 1.0,
+        "overlap_k0_k1": 0.3615,
+        "avg_latency_ms": 1353.8,
+        "examples": [
+          {
+            "gold": "n16",
+            "pred": "n16",
+            "ok": true,
+            "trace": "\nAnswer: N16"
+          },
+          {
+            "gold": "n23",
+            "pred": "n23",
+            "ok": true,
+            "trace": "\nAnswer: N23"
+          }
+        ]
+      },
+      "synth_chain_ood": {
+        "n": 20,
+        "acc": 1.0,
+        "avg_T_vec": 2.0,
+        "avg_K": 2.0,
+        "avg_memo_tokens": 1.0,
+        "overlap_k0_k1": 0.3531,
+        "avg_latency_ms": 1367.3,
+        "examples": [
+          {
+            "gold": "n19",
+            "pred": "n19",
+            "ok": true,
+            "trace": "\nAnswer: N19"
+          },
+          {
+            "gold": "n02",
+            "pred": "n02",
+            "ok": true,
+            "trace": "\nAnswer: N02"
+          }
+        ]
+      },
+      "synth_var_id": {
+        "n": 40,
+        "acc": 0.125,
+        "avg_T_vec": 2.0,
+        "avg_K": 2.0,
+        "avg_memo_tokens": 1.0,
+        "overlap_k0_k1": 0.2479,
+        "avg_latency_ms": 1270.5,
+        "examples": [
+          {
+            "gold": "20",
+            "pred": "16",
+            "ok": false,
+            "trace": "\nAnswer: 16"
+          },
+          {
+            "gold": "7",
+            "pred": "7",
+            "ok": true,
+            "trace": "\nAnswer: 7"
+          }
+        ]
+      },
+      "synth_var_ood": {
+        "n": 20,
+        "acc": 0.05,
+        "avg_T_vec": 2.0,
+        "avg_K": 2.0,
+        "avg_memo_tokens": 1.0,
+        "overlap_k0_k1": 0.2469,
+        "avg_latency_ms": 1275.5,
+        "examples": [
+          {
+            "gold": "-12",
+            "pred": "1",
+            "ok": false,
+            "trace": "\nAnswer: 1"
+          },
+          {
+            "gold": "27",
+            "pred": "27",
+            "ok": true,
+            "trace": "\nAnswer: 27"
+          }
+        ]
+      },
+      "gsm8k": {
+        "n": 50,
+        "acc": 0.14,
+        "avg_T_vec": 2.0,
+        "avg_K": 2.0,
+        "avg_memo_tokens": 1.0,
+        "overlap_k0_k1": 0.3117,
+        "avg_latency_ms": 1297.6,
+        "examples": [
+          {
+            "gold": "20",
+            "pred": "120",
+            "ok": true,
+            "trace": "\nAnswer: 120"
+          },
+          {
+            "gold": "250",
+            "pred": "350",
+            "ok": false,
+            "trace": "\nAnswer: 350"
+          }
+        ]
+      },
+      "hellaswag": {
+        "task": "hellaswag_val",
+        "n": 120,
+        "acc": 0.6833333333333333,
+        "avg_latency_ms": 1744.1,
+        "peak_vram_gb": 5.44
+      }
+    },
+    "peak_vram_gb": 5.443
+  },
+  "eval_zero_ablation": {
+    "condition": "stage1a_zero",
+    "mode": "single_lat",
+    "tasks": {
+      "synth_chain_id": {
+        "n": 40,
+        "acc": 0.275,
+        "avg_T_vec": 2.0,
+        "avg_K": 2.0,
+        "avg_memo_tokens": 33.52,
+        "overlap_k0_k1": 0.3036,
+        "avg_latency_ms": 4312.3,
+        "examples": [
+          {
+            "gold": "n16",
+            "pred": "n16",
+            "ok": true,
+            "trace": "3\nAnswer: N16"
+          },
+          {
+            "gold": "n23",
+            "pred": "n23",
+            "ok": true,
+            "trace": "5\nAnswer: N23"
+          }
+        ]
+      },
+      "synth_chain_ood": {
+        "n": 20,
+        "acc": 0.1,
+        "avg_T_vec": 2.0,
+        "avg_K": 2.0,
+        "avg_memo_tokens": 37.4,
+        "overlap_k0_k1": 0.3073,
+        "avg_latency_ms": 4647.2,
+        "examples": [
+          {
+            "gold": "n19",
+            "pred": "in mathematics, the integers are commonly represented as a set of numbers (such as 1, 2, and 3) with the operations of addition, subtraction, multiplication, and",
+            "ok": false,
+            "trace": "\n: 2\nTopic: 2\nIn mathematics, the integers are commonly represented as a set of numbers (such as 1, 2, and 3) with the operations of addition, subtraction, mult"
+          },
+          {
+            "gold": "n02",
+            "pred": "n02",
+            "ok": true,
+            "trace": "5\nAnswer: N02"
+          }
+        ]
+      },
+      "synth_var_id": {
+        "n": 40,
+        "acc": 0.125,
+        "avg_T_vec": 2.0,
+        "avg_K": 2.0,
+        "avg_memo_tokens": 2.23,
+        "overlap_k0_k1": 0.3057,
+        "avg_latency_ms": 1382.3,
+        "examples": [
+          {
+            "gold": "20",
+            "pred": "16",
+            "ok": false,
+            "trace": "ar\nAnswer: 16"
+          },
+          {
+            "gold": "7",
+            "pred": "7",
+            "ok": true,
+            "trace": "ery\nAnswer: 7"
+          }
+        ]
+      },
+      "synth_var_ood": {
+        "n": 20,
+        "acc": 0.05,
+        "avg_T_vec": 2.0,
+        "avg_K": 2.0,
+        "avg_memo_tokens": 2.75,
+        "overlap_k0_k1": 0.3375,
+        "avg_latency_ms": 1419.1,
+        "examples": [
+          {
+            "gold": "-12",
+            "pred": "1",
+            "ok": false,
+            "trace": "-v\nAnswer: 1"
+          },
+          {
+            "gold": "27",
+            "pred": "27",
+            "ok": true,
+            "trace": "-variant\nAnswer: 27"
+          }
+        ]
+      },
+      "gsm8k": {
+        "n": 50,
+        "acc": 0.16,
+        "avg_T_vec": 2.0,
+        "avg_K": 2.0,
+        "avg_memo_tokens": 2.3,
+        "overlap_k0_k1": 0.2933,
+        "avg_latency_ms": 1409.5,
+        "examples": [
+          {
+            "gold": "20",
+            "pred": "120",
+            "ok": true,
+            "trace": "t\nAnswer: 120"
+          },
+          {
+            "gold": "250",
+            "pred": "350",
+            "ok": false,
+            "trace": "\u8fbe\u5c14\nAnswer: 350"
+          }
+        ]
+      }
+    },
+    "peak_vram_gb": 5.346
+  }
+}

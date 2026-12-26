@@ -1,0 +1,237 @@
+{
+  "v_sweep": [
+    {
+      "cost_w": 0.02,
+      "easy_avg_K": 1.495,
+      "hard_avg_K": 1.532,
+      "sel_ce": 0.6088,
+      "score": -0.6101
+    },
+    {
+      "cost_w": 0.06,
+      "easy_avg_K": 1.472,
+      "hard_avg_K": 1.478,
+      "sel_ce": 0.6132,
+      "score": -0.6219
+    },
+    {
+      "cost_w": 0.12,
+      "easy_avg_K": 1.134,
+      "hard_avg_K": 1.0,
+      "sel_ce": 0.6834,
+      "score": -0.7303
+    },
+    {
+      "cost_w": 0.25,
+      "easy_avg_K": 1.0,
+      "hard_avg_K": 1.0,
+      "sel_ce": 0.6857,
+      "score": -0.6857
+    }
+  ],
+  "h_sweep": [
+    {
+      "cost_w": 0.05,
+      "easy_avg_T": 1.0,
+      "hard_avg_T": 1.952,
+      "sel_ce": 0.6427,
+      "score": -0.3571
+    },
+    {
+      "cost_w": 0.12,
+      "easy_avg_T": 1.0,
+      "hard_avg_T": 1.56,
+      "sel_ce": 0.6655,
+      "score": -0.4975
+    },
+    {
+      "cost_w": 0.25,
+      "easy_avg_T": 1.0,
+      "hard_avg_T": 1.0,
+      "sel_ce": 0.7715,
+      "score": -0.7715
+    },
+    {
+      "cost_w": 0.45,
+      "easy_avg_T": 1.0,
+      "hard_avg_T": 1.0,
+      "sel_ce": 0.7715,
+      "score": -0.7715
+    }
+  ],
+  "eval_stage2_dynamic": {
+    "condition": "v2_4_stage2_2d_dynamic",
+    "mode": "interleaved",
+    "tasks": {
+      "synth_chain_id": {
+        "n": 40,
+        "acc": 0.675,
+        "avg_T_vec": 1.77,
+        "avg_K": 2.58,
+        "avg_memo_tokens": 6.4,
+        "overlap_k0_k1": 0.511,
+        "avg_latency_ms": 1976.2,
+        "examples": [
+          {
+            "gold": "n16",
+            "pred": "n16",
+            "ok": true,
+            "trace": "\nAnswer: N16"
+          },
+          {
+            "gold": "n23",
+            "pred": "n23",
+            "ok": true,
+            "trace": "\nAnswer: N23"
+          }
+        ]
+      },
+      "synth_chain_ood": {
+        "n": 20,
+        "acc": 0.45,
+        "avg_T_vec": 3.0,
+        "avg_K": 2.49,
+        "avg_memo_tokens": 14.9,
+        "overlap_k0_k1": 0.4956,
+        "avg_latency_ms": 3191.2,
+        "examples": [
+          {
+            "gold": "n19",
+            "pred": "n11",
+            "ok": false,
+            "trace": "\nStep: s2=N10\n\nStep: s3=N23\n\nAnswer: N11"
+          },
+          {
+            "gold": "n02",
+            "pred": "n10",
+            "ok": false,
+            "trace": "\nAnswer: N10"
+          }
+        ]
+      },
+      "synth_var_id": {
+        "n": 40,
+        "acc": 0.2,
+        "avg_T_vec": 2.15,
+        "avg_K": 1.54,
+        "avg_memo_tokens": 17.48,
+        "overlap_k0_k1": 0.3645,
+        "avg_latency_ms": 2999.0,
+        "examples": [
+          {
+            "gold": "20",
+            "pred": "14",
+            "ok": false,
+            "trace": "\nAnswer: 14"
+          },
+          {
+            "gold": "7",
+            "pred": "8",
+            "ok": false,
+            "trace": "\nAnswer: 8"
+          }
+        ]
+      },
+      "synth_var_ood": {
+        "n": 20,
+        "acc": 0.05,
+        "avg_T_vec": 3.4,
+        "avg_K": 1.69,
+        "avg_memo_tokens": 39.65,
+        "overlap_k0_k1": 0.3957,
+        "avg_latency_ms": 5407.0,
+        "examples": [
+          {
+            "gold": "-12",
+            "pred": "-1",
+            "ok": false,
+            "trace": "\nStep: v8 = 7 - 9 = -2\n\nStep: v12 = -2 - 8 = -10\n\nStep: v10 = -5 + 4 = -1\n"
+          },
+          {
+            "gold": "27",
+            "pred": "30",
+            "ok": false,
+            "trace": "\nStep: v1=14+8=22\n\nStep: v5=22+3=25\n\nStep: v4=25+5=30\nAnswer: 30"
+          }
+        ]
+      },
+      "gsm8k": {
+        "n": 50,
+        "acc": 0.52,
+        "avg_T_vec": 4.94,
+        "avg_K": 1.06,
+        "avg_memo_tokens": 86.58,
+        "overlap_k0_k1": 0.3291,
+        "avg_latency_ms": 10488.3,
+        "examples": [
+          {
+            "gold": "20",
+            "pred": "18000",
+            "ok": false,
+            "trace": "\nStep: The train travels 75 + 100 = 175 miles from the first city to the second city and from the second city to the third city.\n\nStep: The train travels 175 + "
+          },
+          {
+            "gold": "250",
+            "pred": "350",
+            "ok": false,
+            "trace": "\nStep: On the second day, Sloane counted 100 + 50 = 150 customers.\n\nStep: The total number of customers by the third day was 500, so she counted 500 - 150 = 350"
+          }
+        ]
+      },
+      "math500": {
+        "n": 30,
+        "acc": 0.2667,
+        "avg_T_vec": 3.4,
+        "avg_K": 1.28,
+        "avg_memo_tokens": 100.0,
+        "overlap_k0_k1": 0.3374,
+        "avg_latency_ms": 11358.0,
+        "examples": [
+          {
+            "gold": "6",
+            "pred": "2",
+            "ok": false,
+            "trace": "\nStep: Let $c$ be a root of the equation. Then $c^2 - 2$ is also a root of the equation.\n\nStep: We can write the equation as $(x - c)(x - (c^2 - 2)) = 0.$\n\nStep"
+          },
+          {
+            "gold": "3",
+            "pred": "6",
+            "ok": false,
+            "trace": "\nStep: Use the change of base formula to convert all logarithms to base 2.\n\nStep: Simplify the expression using the properties of logarithms.\n\nAnswer: 6"
+          }
+        ]
+      },
+      "bbh": {
+        "n": 40,
+        "acc": 0.375,
+        "avg_T_vec": 1.43,
+        "avg_K": 1.48,
+        "avg_memo_tokens": 10.78,
+        "overlap_k0_k1": 0.4336,
+        "avg_latency_ms": 2077.5,
+        "examples": [
+          {
+            "gold": "true",
+            "pred": "false",
+            "ok": false,
+            "trace": "\nStep: False\nAnswer: False"
+          },
+          {
+            "gold": "true",
+            "pred": "true",
+            "ok": true,
+            "trace": "\nAnswer: True"
+          }
+        ]
+      },
+      "hellaswag": {
+        "task": "hellaswag_val",
+        "n": 120,
+        "acc": 0.7416666666666667,
+        "avg_latency_ms": 1679.4,
+        "peak_vram_gb": 5.53
+      }
+    },
+    "peak_vram_gb": 5.527
+  }
+}
